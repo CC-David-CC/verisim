@@ -48,6 +48,7 @@ emconfigure ./configure --host=wasm32-unknown-emscripten
 # their final link step may fail or produce unusable output under Emscripten.
 # Only the object files are needed; the real links are done in step 5, which
 # stops with an error if any object is missing.
+make version_tag.h
 emmake make -j"$JOBS" -C ivlpp
 emmake make -j"$JOBS" ivl                    || true
 emmake make -j"$JOBS" -C tgt-vvp vvp.tgt     || true
