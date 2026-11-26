@@ -24,7 +24,7 @@
   }
 
   .brand b, #wtools #wmarker { color: var(--ink); }
-  .ftab.active { border-bottom-color: var(--panel); }
+  .ftab.active { background: #34465d; border-bottom-color: #34465d; }
   .CodeMirror-gutters { background: var(--bg); }
   .CodeMirror-cursor { border-left-color: var(--ink); }
   .CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected { background: #334d69; }
@@ -44,6 +44,8 @@
 }
 
 @media (max-width: 700px) {
+  body { touch-action: manipulation; }
+
   header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
@@ -73,7 +75,7 @@
   .tabs > .stat { margin-left: auto; }
 
   #siglist { width: 104px; }
-  #siglist label { min-height: 32px; align-items: center; padding-inline: 6px; }
+  #siglist label { min-height: 40px; align-items: center; padding-inline: 6px; }
   #wtools, #stools { flex-wrap: wrap; gap: 6px; }
   #wtools > .hint:not(#wrange), #stools > .hint:not(#synstat) { display: none; }
   #wtools button, #stools button { min-height: 36px; }
