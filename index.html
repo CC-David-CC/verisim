@@ -829,7 +829,7 @@ function binToHex(b){ if(/[xz]/i.test(b)) return /x/i.test(b)?'x':'z';
   for(let i=0;i<s.length;i+=4) h+=parseInt(s.substr(i,4),2).toString(16);
   return '0x'+h.replace(/^0+(?=.)/,''); }
 function valAt(v,t){ let cur='x'; for(const e of v.vals){ if(e[0]<=t) cur=e[1]; else break; } return cur; }
-function niceStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw)||0)), f=raw/p;
+function niceStep(span, intervals){ const raw=span/intervals, p=Math.pow(10,Math.floor(Math.log10(raw)||0)), f=raw/p;
   const n=f<1.5?1:f<3?2:f<7?5:10; return Math.max(1,Math.round(n*p)); }   // >=1, integer-ish tick step
 function fmt(v,raw){ return v.width===1?raw:(/[xz]/i.test(raw)?raw:binToHex(raw)); }
 function fmtTime(raw){                                // GTKWave rule: coarsest unit where the value is an exact integer
@@ -936,10 +936,11 @@ function renderWave(){
   // time axis for the visible window
   const ay=top+order.length*rowH+16;
   add('line',{x1:plotX,y1:ay,x2:plotX+plotW,y2:ay,stroke:'#e2e6ec'});
-  const step=niceStep(vw);
+  const intervals=Math.max(2,Math.min(8,Math.floor(plotW/46)));
+  const step=niceStep(vw,intervals);
   for(let t=Math.ceil(view0/step)*step; t<=view0+vw+1e-9; t+=step){ const x=X(t);   // ticks at exact integer times
     add('line',{x1:x,y1:ay-3,x2:x,y2:ay+3,stroke:'#aab2bd'});
-    add('text',{x:x,y:ay+16,fill:'#677083','font-size':10,'text-anchor':'middle'}).textContent=fmtTime(t); }
+    add('text',{x:x,y:ay+16,fill:'#677083','font-size':10,'text-anchor':x<4?'start':'middle'}).textContent=fmtTime(t); }
 
   // time cursor (black); the per-signal values at the marker are in the names column, time in the toolbar
   if(ct!=null){
