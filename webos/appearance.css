@@ -79,3 +79,7 @@
   #wtools button, #stools button { min-height: 36px; }
   #wavearea { --wave-min-width: 240px; }
 }
+
+@media (max-width: 700px) and (max-height: 440px) {
+  body:has(.CodeMirror-focused) #bottom { height: 29%; }
+}
