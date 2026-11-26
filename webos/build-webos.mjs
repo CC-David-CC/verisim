@@ -22,6 +22,7 @@ const view = buildView(await read('../index.html'), {
   tail:await read('workspace-tail.mjs'),
   worker:await read('engine-jobs.mjs'),
   digital:await read('hdl-digital-ui.mjs'),
+  style:await read('appearance.css'),
 });
 
 await mkdir(output);

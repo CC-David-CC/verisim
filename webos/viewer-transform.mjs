@@ -10,6 +10,7 @@ export function buildView(source, workspace) {
              .replace('title="Language generation"', 'title="Language mode (supported features)"');
   html = html.replace('<button id="synRun">Synthesize</button>',
     '<button id="synRun">Synthesize</button><button id="synExport">Save for Digital Logic</button>');
+  html = html.replace('</head>', () => '<style>\n' + workspace.style + '\n</style>\n</head>');
   const script = source.slice(start + '<script type="module">'.length, stop);
   function range(from, to) {
     const a = script.indexOf(from);
@@ -21,6 +22,9 @@ export function buildView(source, workspace) {
     + range('const ivlConf=', 'let lastVCD=') + '\n' + workspace.worker;
   let app = range('const $ =', '/* ---------- shareable links:');
   app = app.replace(range('/* ---------- engine ---------- */', 'let lastVCD='), '');
+  app = app.replace('const total=Math.max(560, waveArea.clientWidth-4);',
+    "const minimum = Number.parseFloat(getComputedStyle(waveArea).getPropertyValue('--wave-min-width'));\n" +
+    '  const total = Math.max(minimum || 560, waveArea.clientWidth - 4);');
   app = app.replace(range('async function run(){', '/* ---------- tabs & links ---------- */'), workspace.run + '\n');
   app = app.replace(range("let yosysRun=null", 'async function renderNetlist'), workspace.synthesis + '\n');
   const cleanName = range('function cleanName', 'function addFile');

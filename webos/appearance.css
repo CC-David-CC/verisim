@@ -1,0 +1,81 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #1c2128;
+    --panel: #232933;
+    --edge: #526170;
+    --ink: #edf2f8;
+    --ink-dim: #c0cad5;
+    --ink-faint: #9ba9b8;
+    --accent: #78b8ff;
+    --wave: #dceeff;
+    --bad: #ff9a95;
+    --warn: #ffca80;
+  }
+
+  header, .pane h2, .tabs, #siglist, #siglist .sl-head, #wtools, #stools {
+    background: var(--bg);
+  }
+
+  select, .pane h2 .lnk, .ftab, textarea, .CodeMirror, #bottom, #wnames,
+  #wtools button, #stools .seg button, #stools #synRun, #synExport, #synarea {
+    color: var(--ink);
+    background: var(--panel);
+  }
+
+  .brand b, #wtools #wmarker { color: var(--ink); }
+  .ftab.active { border-bottom-color: var(--panel); }
+  .CodeMirror-gutters { background: var(--bg); }
+  .CodeMirror-cursor { border-left-color: var(--ink); }
+  .CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected { background: #334d69; }
+  .cm-s-default .cm-keyword { color: #a2cfff; }
+  .cm-s-default .cm-number { color: #ffca80; }
+  .cm-s-default .cm-comment { color: #a9b7c5; }
+  .cm-s-default .cm-string, .tabs .stat b { color: #a6e2ae; }
+  .cm-s-default .cm-meta { color: #d7b4ff; }
+  .cm-s-default .cm-variable-2, .cm-s-default .cm-def { color: var(--ink); }
+  #run, #stools .seg button.on { color: #132232; }
+  #siglist label:hover { background: var(--panel); }
+  #wavearea svg [stroke="#e2e6ec"], #wavearea svg [stroke="#aab2bd"] { stroke: var(--edge); }
+  #wavearea svg [stroke="#15191f"] { stroke: var(--accent); }
+  #wavearea svg rect[fill="#15191f"] { fill: #67778b; }
+  #wavearea svg text[fill="#677083"], #wavearea svg text[fill="#15191f"] { fill: var(--ink-dim); }
+  #synarea svg { background: #fff; }
+}
+
+@media (max-width: 700px) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  header .brand, header .spacer, .pane h2 .dot, .pane h2 .grow { display: none; }
+  header select, header #run { min-width: 0; min-height: 44px; }
+  header #run { padding: 8px 12px; }
+
+  .pane h2 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .pane h2 #tabs { grid-column: 1 / -1; margin: 0; padding: 0; }
+  .ftab { min-height: 34px; }
+  .pane h2 .lnk { min-height: 36px; }
+  .CodeMirror, textarea { font-size: 16px; }
+
+  .tabs { flex-wrap: wrap; }
+  .tabs > .tab { flex: 1; text-align: center; padding-inline: 6px; }
+  .tabs > .spacer { display: none; }
+  .tabs > .stat { margin-left: auto; }
+
+  #siglist { width: 104px; }
+  #siglist label { min-height: 32px; align-items: center; padding-inline: 6px; }
+  #wtools, #stools { flex-wrap: wrap; gap: 6px; }
+  #wtools > .hint:not(#wrange), #stools > .hint:not(#synstat) { display: none; }
+  #wtools button, #stools button { min-height: 36px; }
+  #wavearea { --wave-min-width: 240px; }
+}
